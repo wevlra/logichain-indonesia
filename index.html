@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth text-[16px]">
 
 <head>
     <meta charset="UTF-8" />
@@ -57,58 +57,12 @@
             }
         }
     </script>
-    <style type="text/tailwindcss">
-        @layer base {
-    html { @apply scroll-smooth text-[16px]; }
-    body { @apply font-sans text-navy bg-white antialiased overflow-x-hidden; }
-  }
-  @layer components {
-    /* Navbar */
-    #navbar { @apply fixed top-0 left-0 right-0 z-[100] px-8 h-[80px] flex items-center bg-white/0 backdrop-blur-none border-b border-transparent transition-all duration-500 ease-in-out; }
-    #navbar.scrolled { @apply bg-white/96 backdrop-blur-[20px] border-navy/10 shadow-[0_4px_30px_rgba(15,23,42,0.08)] h-[70px]; }
-    #navbar.scrolled .brand { @apply text-navy; }
-    #navbar.scrolled .nav-link { @apply text-navy hover:text-blue; }
-    #navbar.scrolled .nav-link::after { @apply bg-blue; }
-    #navbar.scrolled .nav-phone { @apply text-muted; }
-    #navbar.scrolled .btn-nav { @apply bg-navy text-white hover:bg-blue; }
-    #navbar.scrolled .nav-hamburger span { @apply bg-navy; }
-    
-    .nav-link { @apply text-[0.875rem] font-medium text-white relative transition-colors duration-300; }
-    .nav-link::after { content: ''; @apply absolute left-0 -bottom-1 h-[2px] w-0 bg-amber transition-all duration-300 ease-in-out; }
-    .nav-link:hover::after, .nav-link.active::after { @apply w-full; }
-    .nav-link:hover { @apply text-amber; }
-
-    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* Hero */
-    .hero-overlay { background: linear-gradient(135deg, rgba(15,23,42,.92) 0%, rgba(30,64,175,.7) 55%, rgba(15,23,42,.75) 100%); }
-    .hero-grid { background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 56px 56px; }
-    .hero-title .accent { background: linear-gradient(135deg, #F59E0B, #FBBF24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    
-    .btn-primary { @apply inline-flex items-center gap-3 bg-amber text-navy px-[2.2rem] py-[1.1rem] font-bold text-[0.9rem] tracking-[0.02em] transition-all duration-300 hover:bg-amber2 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(245,158,11,0.45)]; }
-    .btn-ghost { @apply inline-flex items-center gap-3 bg-transparent text-white border-[1.5px] border-white/35 px-[2.2rem] py-[1.1rem] font-semibold text-[0.9rem] transition-all duration-300 hover:bg-white hover:text-navy hover:border-white; }
-
-    /* Custom complex elements */
-    .services-grid-bg { background-image: linear-gradient(rgba(15,23,42,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,.04) 1px, transparent 1px); background-size: 48px 48px; }
-    .coverage-bg { background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 48px 48px; }
-
-    .service-card::before { content: ''; @apply absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-amber to-amber2 scale-x-0 origin-left transition-transform duration-500 ease-in-out; }
-    .service-card:hover::before { @apply scale-x-100; }
-    
-    .stat-box::after { content: ''; @apply absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-amber to-amber2 scale-x-0 origin-left transition-transform duration-500 ease-in-out; }
-    .stat-box:hover::after { @apply scale-x-100; }
-
-    .about-accent { background: repeating-linear-gradient(45deg, #F59E0B 0 8px, #0F172A 8px 16px); }
-  }
-</style>
 </head>
 
-<body class="font-sans text-navy bg-white antialiased overflow-x-hidden">
+<body class="font-sans text-navy bg-white antialiased overflow-x-hidden w-full">
 
-    <!-- NAVBAR -->
-    <nav id="navbar">
+    <nav id="navbar"
+        class="fixed top-0 left-0 right-0 z-[100] px-8 h-[80px] flex items-center bg-white/0 backdrop-blur-none border-b border-transparent transition-all duration-500 ease-in-out group/nav [&.scrolled]:bg-white/96 [&.scrolled]:backdrop-blur-[20px] [&.scrolled]:border-navy/10 [&.scrolled]:shadow-[0_4px_30px_rgba(15,23,42,0.08)] [&.scrolled]:h-[70px]">
         <div class="max-w-[1280px] mx-auto w-full flex items-center justify-between">
             <a href="#hero" class="flex items-center gap-3 cursor-pointer">
                 <div
@@ -121,36 +75,50 @@
                 </div>
                 <div>
                     <div
-                        class="brand font-display font-extrabold text-[1.2rem] text-navy leading-none tracking-[-0.03em]">
+                        class="font-display font-extrabold text-[1.2rem] text-navy leading-none tracking-[-0.03em] group-[.scrolled]/nav:text-navy">
                         LogiChain</div>
-                    <div class="sub text-[0.6rem] tracking-[0.25em] text-muted mt-[3px]">INDONESIA</div>
+                    <div class="text-[0.6rem] tracking-[0.25em] text-muted mt-[3px]">INDONESIA</div>
                 </div>
             </a>
             <ul class="hidden md:flex items-center gap-10 list-none" id="navLinks">
-                <li><a href="#about" class="nav-link">Tentang</a></li>
-                <li><a href="#services" class="nav-link">Layanan</a></li>
-                <li><a href="#coverage" class="nav-link">Jangkauan</a></li>
-                <li><a href="#technology" class="nav-link">Teknologi</a></li>
-                <li><a href="#cases" class="nav-link">Studi Kasus</a></li>
-                <li><a href="#contact" class="nav-link">Kontak</a></li>
+                <li><a href="#about"
+                        class="nav-link text-[0.875rem] font-medium text-white relative transition-colors duration-300 after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-amber after:transition-all after:duration-300 after:ease-in-out hover:after:w-full [&.active]:after:w-full hover:text-amber group-[.scrolled]/nav:text-navy group-[.scrolled]/nav:hover:text-blue group-[.scrolled]/nav:after:bg-blue">Tentang</a>
+                </li>
+                <li><a href="#services"
+                        class="nav-link text-[0.875rem] font-medium text-white relative transition-colors duration-300 after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-amber after:transition-all after:duration-300 after:ease-in-out hover:after:w-full [&.active]:after:w-full hover:text-amber group-[.scrolled]/nav:text-navy group-[.scrolled]/nav:hover:text-blue group-[.scrolled]/nav:after:bg-blue">Layanan</a>
+                </li>
+                <li><a href="#coverage"
+                        class="nav-link text-[0.875rem] font-medium text-white relative transition-colors duration-300 after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-amber after:transition-all after:duration-300 after:ease-in-out hover:after:w-full [&.active]:after:w-full hover:text-amber group-[.scrolled]/nav:text-navy group-[.scrolled]/nav:hover:text-blue group-[.scrolled]/nav:after:bg-blue">Jangkauan</a>
+                </li>
+                <li><a href="#technology"
+                        class="nav-link text-[0.875rem] font-medium text-white relative transition-colors duration-300 after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-amber after:transition-all after:duration-300 after:ease-in-out hover:after:w-full [&.active]:after:w-full hover:text-amber group-[.scrolled]/nav:text-navy group-[.scrolled]/nav:hover:text-blue group-[.scrolled]/nav:after:bg-blue">Teknologi</a>
+                </li>
+                <li><a href="#cases"
+                        class="nav-link text-[0.875rem] font-medium text-white relative transition-colors duration-300 after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-amber after:transition-all after:duration-300 after:ease-in-out hover:after:w-full [&.active]:after:w-full hover:text-amber group-[.scrolled]/nav:text-navy group-[.scrolled]/nav:hover:text-blue group-[.scrolled]/nav:after:bg-blue">Studi
+                        Kasus</a></li>
+                <li><a href="#contact"
+                        class="nav-link text-[0.875rem] font-medium text-white relative transition-colors duration-300 after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-amber after:transition-all after:duration-300 after:ease-in-out hover:after:w-full [&.active]:after:w-full hover:text-amber group-[.scrolled]/nav:text-navy group-[.scrolled]/nav:hover:text-blue group-[.scrolled]/nav:after:bg-blue">Kontak</a>
+                </li>
             </ul>
             <div class="hidden md:flex items-center gap-4">
                 <a href="#contact"
-                    class="btn-nav bg-amber text-navy px-5 py-2 text-[0.8rem] font-bold tracking-[0.02em] transition-all duration-300 whitespace-nowrap hover:bg-amber2 hover:-translate-y-[1px] hover:shadow-[0_8px_20px_rgba(245,158,11,0.4)]">Konsultasi
+                    class="bg-amber text-navy px-5 py-2 text-[0.8rem] font-bold tracking-[0.02em] transition-all duration-300 whitespace-nowrap hover:bg-amber2 hover:-translate-y-[1px] hover:shadow-[0_8px_20px_rgba(245,158,11,0.4)] group-[.scrolled]/nav:bg-navy group-[.scrolled]/nav:text-white group-[.scrolled]/nav:hover:bg-blue">Konsultasi
                     Gratis</a>
             </div>
             <button
-                class="nav-hamburger flex md:hidden flex-col gap-[5px] cursor-pointer p-2 bg-transparent border-none z-[101]"
+                class="flex md:hidden flex-col gap-[5px] cursor-pointer p-2 bg-transparent border-none z-[101] group/burger"
                 id="hamburger" aria-label="Menu">
-                <span class="block w-[24px] h-[2px] bg-white transition-all duration-300 origin-center"></span>
-                <span class="block w-[24px] h-[2px] bg-white transition-all duration-300 origin-center"></span>
-                <span class="block w-[24px] h-[2px] bg-white transition-all duration-300 origin-center"></span>
+                <span
+                    class="block w-[24px] h-[2px] bg-white transition-all duration-300 origin-center group-[.scrolled]/nav:bg-navy group-[.open]/burger:translate-y-[7px] group-[.open]/burger:rotate-45"></span>
+                <span
+                    class="block w-[24px] h-[2px] bg-white transition-all duration-300 origin-center group-[.scrolled]/nav:bg-navy group-[.open]/burger:opacity-0 group-[.open]/burger:scale-x-0"></span>
+                <span
+                    class="block w-[24px] h-[2px] bg-white transition-all duration-300 origin-center group-[.scrolled]/nav:bg-navy group-[.open]/burger:-translate-y-[7px] group-[.open]/burger:-rotate-45"></span>
             </button>
         </div>
     </nav>
 
-    <!-- MOBILE NAV -->
-    <div class="mobile-nav fixed inset-0 z-[200] bg-[#0B1426] flex-col justify-center items-center gap-7 pt-[70px] opacity-0 invisible -translate-y-5 transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]"
+    <div class="fixed inset-0 z-[200] bg-[#0B1426] flex-col justify-center items-center gap-7 pt-[70px] opacity-0 invisible -translate-y-5 transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]"
         id="mobileNav">
         <a href="#about"
             class="mobile-link font-display text-3xl font-bold text-white/70 transition-colors duration-300 tracking-[-0.02em] hover:text-amber">Tentang</a>
@@ -165,16 +133,19 @@
             Kasus</a>
         <a href="#contact"
             class="mobile-link font-display text-3xl font-bold text-white/70 transition-colors duration-300 tracking-[-0.02em] hover:text-amber">Kontak</a>
-        <a href="#contact"
-            class="m-cta mobile-link mt-4 bg-amber text-navy px-12 py-4 font-extrabold text-base">Konsultasi Gratis</a>
+        <a href="#contact" class="mobile-link mt-4 bg-amber text-navy px-12 py-4 font-extrabold text-base">Konsultasi
+            Gratis</a>
     </div>
 
-    <!-- HERO -->
-    <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+    <section id="hero" class="relative min-h-screen flex items-center overflow-hidden w-full">
         <div class="absolute inset-0 z-0">
             <img src="assets/hero.png" alt="LogiChain Indonesia Logistics Hub" class="w-full h-full object-cover" />
-            <div class="hero-overlay absolute inset-0"></div>
-            <div class="hero-grid absolute inset-0"></div>
+            <div
+                class="absolute inset-0 bg-[linear-gradient(135deg,rgba(15,23,42,.92)_0%,rgba(30,64,175,.7)_55%,rgba(15,23,42,.75)_100%)]">
+            </div>
+            <div
+                class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.04)_1px,transparent_1px)] bg-[size:56px_56px]">
+            </div>
             <div id="particles" class="absolute inset-0 overflow-hidden"></div>
         </div>
         <div class="relative z-10 max-w-[1280px] mx-auto w-full px-8 pt-[80px]">
@@ -182,25 +153,31 @@
                 data-aos="fade-up">
                 <span class="w-2 h-2 bg-amber rounded-full animate-pulse-dot"></span>
                 <span class="text-[0.7rem] tracking-[0.2em] font-semibold text-white/85 uppercase">Enterprise Logistics
-                    · Nationwide Network</span>
+                    ·
+                    Nationwide Network</span>
             </div>
-            <h1 class="hero-title font-display font-extrabold text-[clamp(2.2rem,6vw,5.5rem)] leading-[1.05] text-white max-w-[900px] tracking-[-0.03em] mb-6"
+            <h1 class="font-display font-extrabold text-[clamp(2.2rem,6vw,5.5rem)] leading-[1.05] text-white max-w-[900px] tracking-[-0.03em] mb-6"
                 data-aos="fade-up" data-aos-delay="100">
-                Connecting Businesses<br>Through <span class="accent relative">Smarter Logistics.</span>
+                Connecting Businesses<br>Through <span
+                    class="relative bg-[linear-gradient(135deg,#F59E0B,#FBBF24)] bg-clip-text text-transparent">Smarter
+                    Logistics.</span>
             </h1>
             <p class="text-[1.15rem] text-white/75 max-w-[600px] leading-[1.8] mb-12" data-aos="fade-up"
                 data-aos-delay="200">
                 Membantu bisnis mengoptimalkan transportasi, pergudangan, dan operasi rantai pasokan di seluruh
-                Indonesia — dengan kecepatan, keandalan, dan visibilitas end-to-end.
+                Indonesia —
+                dengan kecepatan, keandalan, dan visibilitas end-to-end.
             </p>
             <div class="flex flex-col sm:flex-row gap-4 mb-16" data-aos="fade-up" data-aos-delay="300">
-                <a href="#contact" class="btn-primary w-full sm:w-auto justify-center">
+                <a href="#contact"
+                    class="inline-flex items-center gap-3 bg-amber text-navy px-[2.2rem] py-[1.1rem] font-bold text-[0.9rem] tracking-[0.02em] transition-all duration-300 hover:bg-amber2 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(245,158,11,0.45)] w-full sm:w-auto justify-center">
                     Konsultasi Gratis
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M5 12h14M13 5l7 7-7 7" />
                     </svg>
                 </a>
-                <a href="#services" class="btn-ghost w-full sm:w-auto justify-center">
+                <a href="#services"
+                    class="inline-flex items-center gap-3 bg-transparent text-white border-[1.5px] border-white/35 px-[2.2rem] py-[1.1rem] font-semibold text-[0.9rem] transition-all duration-300 hover:bg-white hover:text-navy hover:border-white w-full sm:w-auto justify-center">
                     Lihat Layanan
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M5 12h14M13 5l7 7-7 7" />
@@ -232,8 +209,7 @@
         </div>
     </section>
 
-    <!-- BRAND STRIP -->
-    <div class="bg-navy py-6 overflow-hidden border-t-2 border-amber">
+    <div class="bg-navy py-6 overflow-hidden border-t-2 border-amber w-full">
         <div class="flex gap-20 animate-marquee-scroll w-max">
             <span
                 class="font-display text-[1.1rem] font-bold text-white/30 tracking-[0.2em] whitespace-nowrap flex items-center gap-6 transition-colors duration-300 after:content-['·'] after:text-amber after:text-2xl">TOKOPEDIA</span>
@@ -270,19 +246,21 @@
         </div>
     </div>
 
-    <!-- ABOUT -->
-    <section id="about" class="py-24 md:py-32">
+    <section id="about" class="py-24 md:py-32 overflow-hidden w-full">
         <div class="max-w-[1280px] mx-auto w-full px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
                 <div class="relative w-full max-w-[550px] mx-auto" data-aos="fade-right">
-                    <div class="about-accent absolute -top-8 -left-8 w-64 h-64 z-0 hidden lg:block opacity-60"></div>
+                    <div
+                        class="absolute -top-8 -left-8 w-64 h-64 z-0 hidden lg:block opacity-60 bg-[repeating-linear-gradient(45deg,#F59E0B_0_8px,#0F172A_8px_16px)]">
+                    </div>
                     <img class="w-full relative z-10" src="assets/about.png"
                         alt="Modern warehouse operations LogiChain Indonesia" />
                     <div
                         class="absolute -right-4 -bottom-4 lg:-right-8 lg:-bottom-8 bg-amber p-6 z-20 w-[190px] shadow-[0_20px_40px_rgba(245,158,11,0.25)]">
                         <div class="font-display text-4xl font-extrabold text-navy leading-none mb-1">15+</div>
                         <div class="text-[0.8rem] font-bold text-navy/80 leading-relaxed">Tahun pengalaman membangun
-                            rantai pasokan nasional yang andal.</div>
+                            rantai pasokan
+                            nasional yang andal.</div>
                     </div>
                 </div>
                 <div data-aos="fade-left">
@@ -295,20 +273,26 @@
                         class="font-display font-extrabold text-[2.5rem] lg:text-[3.2rem] text-navy leading-[1.1] tracking-[-0.02em] mb-6">
                         Infrastruktur logistik yang menopang pertumbuhan bisnis Indonesia.</h2>
                     <p class="text-lg text-text leading-[1.8] mb-10">LogiChain Indonesia adalah perusahaan logistik dan
-                        rantai pasokan modern yang melayani perusahaan manufaktur, ritel, FMCG, dan e-commerce berskala
-                        nasional. Kami mengoperasikan armada truk, pusat distribusi, dan jaringan pergudangan di lebih
-                        dari 50 kota — didukung sistem teknologi yang memberikan visibilitas real-time dari titik
-                        pengambilan hingga pengiriman terakhir.</p>
+                        rantai
+                        pasokan modern yang melayani perusahaan manufaktur, ritel, FMCG, dan e-commerce berskala
+                        nasional. Kami
+                        mengoperasikan armada truk, pusat distribusi, dan jaringan pergudangan di lebih dari 50 kota —
+                        didukung
+                        sistem teknologi yang memberikan visibilitas real-time dari titik pengambilan hingga pengiriman
+                        terakhir.
+                    </p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
                         <div class="bg-slate border border-slate2 p-6">
                             <div class="text-[0.65rem] tracking-[0.2em] font-bold text-amber uppercase mb-3">Visi</div>
                             <p class="text-[0.85rem] text-text leading-[1.7]">Menjadi tulang punggung logistik terpadu
-                                yang memperkuat daya saing industri Indonesia di kawasan Asia Tenggara.</p>
+                                yang memperkuat
+                                daya saing industri Indonesia di kawasan Asia Tenggara.</p>
                         </div>
                         <div class="bg-navy border border-navy p-6">
                             <div class="text-[0.65rem] tracking-[0.2em] font-bold text-amber uppercase mb-3">Misi</div>
                             <p class="text-[0.85rem] text-white/80 leading-[1.7]">Memberikan layanan logistik end-to-end
-                                yang efisien, transparan, dan scalable dengan standar operasional global.</p>
+                                yang efisien,
+                                transparan, dan scalable dengan standar operasional global.</p>
                         </div>
                     </div>
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 border-t border-slate2">
@@ -334,9 +318,10 @@
         </div>
     </section>
 
-    <!-- SERVICES -->
-    <section id="services" class="py-24 md:py-32 relative bg-slate">
-        <div class="services-grid-bg absolute inset-0"></div>
+    <section id="services" class="py-24 md:py-32 relative bg-slate overflow-hidden w-full">
+        <div
+            class="absolute inset-0 bg-[linear-gradient(rgba(15,23,42,.04)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,.04)_1px,transparent_1px)] bg-[size:48px_48px]">
+        </div>
         <div class="relative z-10 max-w-[1280px] mx-auto w-full px-8">
             <div class="flex flex-col lg:flex-row justify-between items-start gap-6 lg:gap-10 mb-16">
                 <div data-aos="fade-up">
@@ -351,10 +336,11 @@
                 </div>
                 <p data-aos="fade-up" data-aos-delay="100"
                     class="text-[0.95rem] text-muted max-w-[380px] leading-[1.8] mt-2 lg:mt-0">Enam layanan inti yang
-                    dapat dikonfigurasi sesuai kebutuhan rantai pasokan bisnis Anda.</p>
+                    dapat
+                    dikonfigurasi sesuai kebutuhan rantai pasokan bisnis Anda.</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[1px] bg-navy/10 border border-navy/10">
-                <div class="service-card relative bg-white p-10 lg:p-12 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(15,23,42,0.08)] group"
+                <div class="relative bg-white p-10 lg:p-12 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(15,23,42,0.08)] group before:absolute before:top-0 before:left-0 before:right-0 before:h-[3px] before:bg-gradient-to-r before:from-amber before:to-amber2 before:scale-x-0 before:origin-left before:transition-transform before:duration-500 hover:before:scale-x-100"
                     data-aos="fade-up" data-aos-delay="0">
                     <div
                         class="w-14 h-14 bg-slate flex items-center justify-center mb-8 transition-colors duration-500 group-hover:bg-amber/10">
@@ -368,16 +354,21 @@
                         class="font-display text-4xl font-extrabold text-navy/10 absolute top-10 right-10 transition-colors duration-500 group-hover:text-amber/30">
                         01</div>
                     <div class="font-display font-bold text-[1.25rem] text-navy mb-3 tracking-[-0.02em]">Freight
-                        Transportation</div>
+                        Transportation
+                    </div>
                     <p class="text-[0.875rem] text-text leading-[1.8] mb-8">Transportasi kargo darat, laut, dan udara
-                        dengan armada berlisensi penuh dan pemantauan real-time lintas provinsi.</p>
-                    <div class="flex flex-wrap gap-2 mt-auto"><span
-                            class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">FTL</span><span
-                            class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">LTL</span><span
+                        dengan
+                        armada berlisensi penuh dan pemantauan real-time lintas provinsi.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span
+                            class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">FTL</span>
+                        <span
+                            class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">LTL</span>
+                        <span
                             class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">Inter-Island</span>
                     </div>
                 </div>
-                <div class="service-card relative bg-white p-10 lg:p-12 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(15,23,42,0.08)] group"
+                <div class="relative bg-white p-10 lg:p-12 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(15,23,42,0.08)] group before:absolute before:top-0 before:left-0 before:right-0 before:h-[3px] before:bg-gradient-to-r before:from-amber before:to-amber2 before:scale-x-0 before:origin-left before:transition-transform before:duration-500 hover:before:scale-x-100"
                     data-aos="fade-up" data-aos-delay="80">
                     <div
                         class="w-14 h-14 bg-slate flex items-center justify-center mb-8 transition-colors duration-500 group-hover:bg-amber/10">
@@ -390,16 +381,21 @@
                         class="font-display text-4xl font-extrabold text-navy/10 absolute top-10 right-10 transition-colors duration-500 group-hover:text-amber/30">
                         02</div>
                     <div class="font-display font-bold text-[1.25rem] text-navy mb-3 tracking-[-0.02em]">Warehouse
-                        Management</div>
+                        Management
+                    </div>
                     <p class="text-[0.875rem] text-text leading-[1.8] mb-8">Fasilitas pergudangan modern dengan sistem
-                        WMS, barcode scanning, dan tata kelola inventaris berbasis FIFO/FEFO.</p>
-                    <div class="flex flex-wrap gap-2 mt-auto"><span
-                            class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">WMS</span><span
-                            class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">FIFO/FEFO</span><span
+                        WMS,
+                        barcode scanning, dan tata kelola inventaris berbasis FIFO/FEFO.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span
+                            class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">WMS</span>
+                        <span
+                            class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">FIFO/FEFO</span>
+                        <span
                             class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">Cross-Dock</span>
                     </div>
                 </div>
-                <div class="service-card relative bg-white p-10 lg:p-12 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(15,23,42,0.08)] group"
+                <div class="relative bg-white p-10 lg:p-12 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(15,23,42,0.08)] group before:absolute before:top-0 before:left-0 before:right-0 before:h-[3px] before:bg-gradient-to-r before:from-amber before:to-amber2 before:scale-x-0 before:origin-left before:transition-transform before:duration-500 hover:before:scale-x-100"
                     data-aos="fade-up" data-aos-delay="160">
                     <div
                         class="w-14 h-14 bg-slate flex items-center justify-center mb-8 transition-colors duration-500 group-hover:bg-amber/10">
@@ -412,16 +408,21 @@
                         class="font-display text-4xl font-extrabold text-navy/10 absolute top-10 right-10 transition-colors duration-500 group-hover:text-amber/30">
                         03</div>
                     <div class="font-display font-bold text-[1.25rem] text-navy mb-3 tracking-[-0.02em]">Supply Chain
-                        Solutions</div>
+                        Solutions
+                    </div>
                     <p class="text-[0.875rem] text-text leading-[1.8] mb-8">Desain dan manajemen rantai pasokan
-                        menyeluruh — mulai dari procurement, produksi, hingga distribusi ke titik penjualan.</p>
-                    <div class="flex flex-wrap gap-2 mt-auto"><span
-                            class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">Procurement</span><span
-                            class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">Planning</span><span
+                        menyeluruh — mulai
+                        dari procurement, produksi, hingga distribusi ke titik penjualan.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span
+                            class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">Procurement</span>
+                        <span
+                            class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">Planning</span>
+                        <span
                             class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">Optimization</span>
                     </div>
                 </div>
-                <div class="service-card relative bg-white p-10 lg:p-12 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(15,23,42,0.08)] group"
+                <div class="relative bg-white p-10 lg:p-12 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(15,23,42,0.08)] group before:absolute before:top-0 before:left-0 before:right-0 before:h-[3px] before:bg-gradient-to-r before:from-amber before:to-amber2 before:scale-x-0 before:origin-left before:transition-transform before:duration-500 hover:before:scale-x-100"
                     data-aos="fade-up" data-aos-delay="0">
                     <div
                         class="w-14 h-14 bg-slate flex items-center justify-center mb-8 transition-colors duration-500 group-hover:bg-amber/10">
@@ -436,16 +437,20 @@
                     <div class="font-display font-bold text-[1.25rem] text-navy mb-3 tracking-[-0.02em]">Last Mile
                         Delivery</div>
                     <p class="text-[0.875rem] text-text leading-[1.8] mb-8">Pengiriman final ke konsumen dengan SLA
-                        ketat, POD digital, dan rekonsiliasi otomatis untuk pengalaman pelanggan terbaik.</p>
-                    <div class="flex flex-wrap gap-2 mt-auto"><span
+                        ketat, POD
+                        digital, dan rekonsiliasi otomatis untuk pengalaman pelanggan terbaik.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span
                             class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">Same
-                            Day</span><span
+                            Day</span>
+                        <span
                             class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">Next
-                            Day</span><span
+                            Day</span>
+                        <span
                             class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">COD</span>
                     </div>
                 </div>
-                <div class="service-card relative bg-white p-10 lg:p-12 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(15,23,42,0.08)] group"
+                <div class="relative bg-white p-10 lg:p-12 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(15,23,42,0.08)] group before:absolute before:top-0 before:left-0 before:right-0 before:h-[3px] before:bg-gradient-to-r before:from-amber before:to-amber2 before:scale-x-0 before:origin-left before:transition-transform before:duration-500 hover:before:scale-x-100"
                     data-aos="fade-up" data-aos-delay="80">
                     <div
                         class="w-14 h-14 bg-slate flex items-center justify-center mb-8 transition-colors duration-500 group-hover:bg-amber/10">
@@ -460,16 +465,21 @@
                         class="font-display text-4xl font-extrabold text-navy/10 absolute top-10 right-10 transition-colors duration-500 group-hover:text-amber/30">
                         05</div>
                     <div class="font-display font-bold text-[1.25rem] text-navy mb-3 tracking-[-0.02em]">Cold Storage
-                        Logistics</div>
+                        Logistics
+                    </div>
                     <p class="text-[0.875rem] text-text leading-[1.8] mb-8">Rantai dingin untuk produk farmasi, makanan,
-                        dan bahan segar dengan pemantauan suhu 24/7 dan sertifikasi Halal MUI.</p>
-                    <div class="flex flex-wrap gap-2 mt-auto"><span
-                            class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">Chilled</span><span
-                            class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">Frozen</span><span
+                        dan bahan
+                        segar dengan pemantauan suhu 24/7 dan sertifikasi Halal MUI.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span
+                            class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">Chilled</span>
+                        <span
+                            class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">Frozen</span>
+                        <span
                             class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">Pharma</span>
                     </div>
                 </div>
-                <div class="service-card relative bg-white p-10 lg:p-12 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(15,23,42,0.08)] group"
+                <div class="relative bg-white p-10 lg:p-12 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(15,23,42,0.08)] group before:absolute before:top-0 before:left-0 before:right-0 before:h-[3px] before:bg-gradient-to-r before:from-amber before:to-amber2 before:scale-x-0 before:origin-left before:transition-transform before:duration-500 hover:before:scale-x-100"
                     data-aos="fade-up" data-aos-delay="160">
                     <div
                         class="w-14 h-14 bg-slate flex items-center justify-center mb-8 transition-colors duration-500 group-hover:bg-amber/10">
@@ -485,13 +495,19 @@
                         class="font-display text-4xl font-extrabold text-navy/10 absolute top-10 right-10 transition-colors duration-500 group-hover:text-amber/30">
                         06</div>
                     <div class="font-display font-bold text-[1.25rem] text-navy mb-3 tracking-[-0.02em]">Distribution
-                        Network</div>
+                        Network
+                    </div>
                     <p class="text-[0.875rem] text-text leading-[1.8] mb-8">Jaringan distribusi multi-node dengan hub
-                        strategis di Jawa, Sumatera, Kalimantan, Sulawesi, dan Indonesia Timur.</p>
-                    <div class="flex flex-wrap gap-2 mt-auto"><span
+                        strategis di
+                        Jawa, Sumatera, Kalimantan, Sulawesi, dan Indonesia Timur.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span
                             class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">Hub
-                            &amp; Spoke</span><span
-                            class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">Regional</span><span
+                            &amp;
+                            Spoke</span>
+                        <span
+                            class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">Regional</span>
+                        <span
                             class="text-[0.65rem] font-bold tracking-[0.05em] px-3 py-1 bg-slate text-muted uppercase">Nationwide</span>
                     </div>
                 </div>
@@ -499,9 +515,10 @@
         </div>
     </section>
 
-    <!-- COVERAGE -->
-    <section id="coverage" class="py-24 md:py-32 relative bg-navy overflow-hidden">
-        <div class="coverage-bg absolute inset-0"></div>
+    <section id="coverage" class="py-24 md:py-32 relative bg-navy overflow-hidden w-full">
+        <div
+            class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.04)_1px,transparent_1px)] bg-[size:48px_48px]">
+        </div>
         <div class="relative z-10 max-w-[1280px] mx-auto w-full px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
                 <div data-aos="fade-right">
@@ -514,8 +531,8 @@
                         class="font-display font-extrabold text-[2.5rem] lg:text-[3.2rem] text-white leading-[1.1] tracking-[-0.02em] mb-6">
                         Jaringan operasional di seluruh nusantara.</h2>
                     <p class="text-base text-white/65 leading-[1.9] mb-12">Delapan pusat distribusi regional dan lebih
-                        dari 50 titik operasi memastikan kargo Anda tiba tepat waktu, di mana pun tujuan Anda di
-                        Indonesia.</p>
+                        dari 50
+                        titik operasi memastikan kargo Anda tiba tepat waktu, di mana pun tujuan Anda di Indonesia.</p>
                     <div class="flex flex-col gap-6">
                         <div class="flex items-start gap-4 pb-6 border-b border-white/10 group">
                             <div class="relative mt-1 shrink-0">
@@ -663,12 +680,10 @@
         </div>
     </section>
 
-
-    <!-- STATS -->
-    <section id="stats" class="py-20 bg-white">
+    <section id="stats" class="py-20 bg-white overflow-hidden w-full">
         <div class="max-w-[1280px] mx-auto w-full px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-l border-slate2">
-                <div class="stat-box relative p-10 border-b border-r border-slate2 bg-white transition-colors duration-500 hover:bg-slate group"
+                <div class="relative p-10 border-b border-r border-slate2 bg-white transition-colors duration-500 hover:bg-slate group after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[3px] after:bg-gradient-to-r after:from-amber after:to-amber2 after:scale-x-0 after:origin-left after:transition-transform after:duration-500 hover:after:scale-x-100"
                     data-aos="fade-up" data-aos-delay="0">
                     <div
                         class="text-[0.65rem] tracking-[0.25em] font-bold text-muted uppercase mb-4 transition-colors duration-500 group-hover:text-amber">
@@ -677,9 +692,10 @@
                         500<span class="text-amber">+</span></div>
                     <div class="text-[1rem] text-navy/80 mt-3 font-medium">Business Partners</div>
                     <div class="text-[0.875rem] text-muted leading-[1.8] mt-4">Mitra aktif dari sektor manufaktur,
-                        ritel, FMCG, dan e-commerce.</div>
+                        ritel, FMCG,
+                        dan e-commerce.</div>
                 </div>
-                <div class="stat-box relative p-10 border-b border-r border-slate2 bg-white transition-colors duration-500 hover:bg-slate group"
+                <div class="relative p-10 border-b border-r border-slate2 bg-white transition-colors duration-500 hover:bg-slate group after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[3px] after:bg-gradient-to-r after:from-amber after:to-amber2 after:scale-x-0 after:origin-left after:transition-transform after:duration-500 hover:after:scale-x-100"
                     data-aos="fade-up" data-aos-delay="100">
                     <div
                         class="text-[0.65rem] tracking-[0.25em] font-bold text-muted uppercase mb-4 transition-colors duration-500 group-hover:text-amber">
@@ -688,9 +704,10 @@
                         50<span class="text-amber">+</span></div>
                     <div class="text-[1rem] text-navy/80 mt-3 font-medium">Cities Covered</div>
                     <div class="text-[0.875rem] text-muted leading-[1.8] mt-4">Jangkauan operasional di kota besar dan
-                        pusat ekonomi regional.</div>
+                        pusat
+                        ekonomi regional.</div>
                 </div>
-                <div class="stat-box relative p-10 border-b border-r border-slate2 bg-white transition-colors duration-500 hover:bg-slate group"
+                <div class="relative p-10 border-b border-r border-slate2 bg-white transition-colors duration-500 hover:bg-slate group after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[3px] after:bg-gradient-to-r after:from-amber after:to-amber2 after:scale-x-0 after:origin-left after:transition-transform after:duration-500 hover:after:scale-x-100"
                     data-aos="fade-up" data-aos-delay="200">
                     <div
                         class="text-[0.65rem] tracking-[0.25em] font-bold text-muted uppercase mb-4 transition-colors duration-500 group-hover:text-amber">
@@ -699,9 +716,10 @@
                         1M<span class="text-amber">+</span></div>
                     <div class="text-[1rem] text-navy/80 mt-3 font-medium">Successful Deliveries</div>
                     <div class="text-[0.875rem] text-muted leading-[1.8] mt-4">Total pengiriman terselesaikan dengan
-                        standar profesional.</div>
+                        standar
+                        profesional.</div>
                 </div>
-                <div class="stat-box relative p-10 border-b border-r border-slate2 bg-white transition-colors duration-500 hover:bg-slate group"
+                <div class="relative p-10 border-b border-r border-slate2 bg-white transition-colors duration-500 hover:bg-slate group after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[3px] after:bg-gradient-to-r after:from-amber after:to-amber2 after:scale-x-0 after:origin-left after:transition-transform after:duration-500 hover:after:scale-x-100"
                     data-aos="fade-up" data-aos-delay="300">
                     <div
                         class="text-[0.65rem] tracking-[0.25em] font-bold text-muted uppercase mb-4 transition-colors duration-500 group-hover:text-amber">
@@ -710,14 +728,14 @@
                         99<span class="text-amber">%</span></div>
                     <div class="text-[1rem] text-navy/80 mt-3 font-medium">On-Time Delivery Rate</div>
                     <div class="text-[0.875rem] text-muted leading-[1.8] mt-4">Tingkat ketepatan waktu pengiriman selama
-                        12 bulan terakhir.</div>
+                        12 bulan
+                        terakhir.</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CASE STUDIES -->
-    <section id="cases" class="py-24 md:py-32 bg-slate">
+    <section id="cases" class="py-24 md:py-32 bg-slate overflow-hidden w-full">
         <div class="max-w-[1280px] mx-auto w-full px-8">
             <div class="flex flex-col lg:flex-row justify-between items-end gap-8 mb-16">
                 <div data-aos="fade-up">
@@ -742,18 +760,21 @@
                     </div>
                     <div class="p-8">
                         <div class="font-display text-[1.2rem] font-bold text-navy mb-2 tracking-[-0.02em]">Retail
-                            Distribution</div>
+                            Distribution
+                        </div>
                         <div class="text-[0.65rem] tracking-[0.2em] font-bold text-muted mb-3 uppercase">Challenge</div>
                         <p class="text-[0.875rem] text-text leading-[1.8] mb-6">Distribusi inventaris nasional untuk
-                            jaringan ritel dengan 200+ outlet di 5 pulau. Konsistensi stok dan waktu pengisian ulang
-                            menjadi kendala utama.</p>
+                            jaringan ritel
+                            dengan 200+ outlet di 5 pulau. Konsistensi stok dan waktu pengisian ulang menjadi kendala
+                            utama.</p>
                         <div class="border-t border-slate2 pt-5">
                             <div class="text-[0.65rem] tracking-[0.2em] font-bold text-amber uppercase mb-2">Outcome
                             </div>
                             <div class="flex items-baseline gap-3">
                                 <div
                                     class="font-display text-[2.5rem] font-extrabold text-navy leading-none tracking-[-0.02em]">
-                                    35%</div>
+                                    35%
+                                </div>
                                 <div class="text-[0.875rem] text-text">faster delivery times</div>
                             </div>
                         </div>
@@ -773,15 +794,16 @@
                             Logistics</div>
                         <div class="text-[0.65rem] tracking-[0.2em] font-bold text-muted mb-3 uppercase">Challenge</div>
                         <p class="text-[0.875rem] text-text leading-[1.8] mb-6">Distribusi regional volume tinggi untuk
-                            merek consumer goods dengan siklus produk cepat dan tekanan biaya operasional yang ketat.
-                        </p>
+                            merek
+                            consumer goods dengan siklus produk cepat dan tekanan biaya operasional yang ketat.</p>
                         <div class="border-t border-slate2 pt-5">
                             <div class="text-[0.65rem] tracking-[0.2em] font-bold text-amber uppercase mb-2">Outcome
                             </div>
                             <div class="flex items-baseline gap-3">
                                 <div
                                     class="font-display text-[2.5rem] font-extrabold text-navy leading-none tracking-[-0.02em]">
-                                    28%</div>
+                                    28%
+                                </div>
                                 <div class="text-[0.875rem] text-text">operational cost reduction</div>
                             </div>
                         </div>
@@ -798,17 +820,20 @@
                     </div>
                     <div class="p-8">
                         <div class="font-display text-[1.2rem] font-bold text-navy mb-2 tracking-[-0.02em]">E-Commerce
-                            Fulfillment</div>
+                            Fulfillment
+                        </div>
                         <div class="text-[0.65rem] tracking-[0.2em] font-bold text-muted mb-3 uppercase">Challenge</div>
                         <p class="text-[0.875rem] text-text leading-[1.8] mb-6">Optimasi last-mile untuk marketplace
-                            dengan volume pesanan harian yang sangat fluktuatif dan ekspektasi pengiriman kilat.</p>
+                            dengan volume
+                            pesanan harian yang sangat fluktuatif dan ekspektasi pengiriman kilat.</p>
                         <div class="border-t border-slate2 pt-5">
                             <div class="text-[0.65rem] tracking-[0.2em] font-bold text-amber uppercase mb-2">Outcome
                             </div>
                             <div class="flex items-baseline gap-3">
                                 <div
                                     class="font-display text-[2.5rem] font-extrabold text-navy leading-none tracking-[-0.02em]">
-                                    40%</div>
+                                    40%
+                                </div>
                                 <div class="text-[0.875rem] text-text">faster fulfillment speed</div>
                             </div>
                         </div>
@@ -825,18 +850,20 @@
                     </div>
                     <div class="p-8">
                         <div class="font-display text-[1.2rem] font-bold text-navy mb-2 tracking-[-0.02em]">
-                            Manufacturing Supply Chain</div>
+                            Manufacturing Supply
+                            Chain</div>
                         <div class="text-[0.65rem] tracking-[0.2em] font-bold text-muted mb-3 uppercase">Challenge</div>
                         <p class="text-[0.875rem] text-text leading-[1.8] mb-6">Logistik material produksi just-in-time
-                            untuk pabrik otomotif dengan toleransi keterlambatan nol untuk menjaga continuity lini
-                            produksi.</p>
+                            untuk pabrik
+                            otomotif dengan toleransi keterlambatan nol untuk menjaga continuity lini produksi.</p>
                         <div class="border-t border-slate2 pt-5">
                             <div class="text-[0.65rem] tracking-[0.2em] font-bold text-amber uppercase mb-2">Outcome
                             </div>
                             <div class="flex items-baseline gap-3">
                                 <div
                                     class="font-display text-[2.5rem] font-extrabold text-navy leading-none tracking-[-0.02em]">
-                                    99%</div>
+                                    99%
+                                </div>
                                 <div class="text-[0.875rem] text-text">delivery accuracy achieved</div>
                             </div>
                         </div>
@@ -846,9 +873,10 @@
         </div>
     </section>
 
-    <!-- TECHNOLOGY -->
-    <section id="technology" class="py-24 md:py-32 relative bg-navy text-white overflow-hidden">
-        <div class="coverage-bg absolute inset-0"></div>
+    <section id="technology" class="py-24 md:py-32 relative bg-navy text-white overflow-hidden w-full">
+        <div
+            class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.04)_1px,transparent_1px)] bg-[size:48px_48px]">
+        </div>
         <div class="relative z-10 max-w-[1280px] mx-auto w-full px-8">
             <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-20 items-center">
                 <div data-aos="fade-right">
@@ -861,7 +889,8 @@
                         class="font-display font-extrabold text-[2.5rem] lg:text-[3.2rem] text-white leading-[1.1] tracking-[-0.02em] mb-6">
                         Visibilitas penuh, keputusan yang lebih baik.</h2>
                     <p class="text-base text-white/65 leading-[1.9] mb-10">Platform terintegrasi kami memberikan
-                        visibilitas real-time terhadap setiap pengiriman, aset, dan aktivitas gudang.</p>
+                        visibilitas
+                        real-time terhadap setiap pengiriman, aset, dan aktivitas gudang.</p>
                     <div class="flex flex-col gap-5">
                         <div
                             class="flex gap-5 p-5 border border-white/5 bg-white/[0.03] transition-all duration-300 cursor-default hover:bg-white/10 hover:border-amber/30 hover:translate-x-[6px]">
@@ -875,7 +904,8 @@
                             <div>
                                 <div class="font-display font-semibold text-[1rem] mb-1">Real-Time Tracking</div>
                                 <div class="text-[0.8rem] text-white/55 leading-[1.6]">Lacak setiap pengiriman dengan
-                                    update lokasi GPS setiap 30 detik.</div>
+                                    update lokasi GPS
+                                    setiap 30 detik.</div>
                             </div>
                         </div>
                         <div
@@ -889,7 +919,8 @@
                             <div>
                                 <div class="font-display font-semibold text-[1rem] mb-1">Route Optimization</div>
                                 <div class="text-[0.8rem] text-white/55 leading-[1.6]">Algoritma routing AI untuk
-                                    menurunkan konsumsi bahan bakar hingga 22%.</div>
+                                    menurunkan konsumsi
+                                    bahan bakar hingga 22%.</div>
                             </div>
                         </div>
                         <div
@@ -904,7 +935,8 @@
                             <div>
                                 <div class="font-display font-semibold text-[1rem] mb-1">Warehouse Monitoring</div>
                                 <div class="text-[0.8rem] text-white/55 leading-[1.6]">Kontrol penuh atas inventaris,
-                                    suhu, dan pergerakan barang 24/7.</div>
+                                    suhu, dan
+                                    pergerakan barang 24/7.</div>
                             </div>
                         </div>
                         <div
@@ -919,7 +951,8 @@
                             <div>
                                 <div class="font-display font-semibold text-[1rem] mb-1">Analytics Dashboard</div>
                                 <div class="text-[0.8rem] text-white/55 leading-[1.6]">Laporan KPI, cost analysis, dan
-                                    forecasting berbasis data historis.</div>
+                                    forecasting
+                                    berbasis data historis.</div>
                             </div>
                         </div>
                     </div>
@@ -931,7 +964,8 @@
                                 <div class="text-[0.65rem] tracking-[0.2em] font-bold text-muted uppercase">LogiChain
                                     OPS · Live</div>
                                 <div class="font-display text-[1.1rem] font-bold text-navy mt-1 tracking-[-0.02em]">
-                                    Operations Command Center</div>
+                                    Operations Command
+                                    Center</div>
                             </div>
                             <div class="flex items-center gap-2">
                                 <div class="w-2 h-2 bg-[#22C55E] rounded-full animate-pulse-dot"></div>
@@ -1045,9 +1079,7 @@
         </div>
     </section>
 
-
-    <!-- CERTIFICATIONS -->
-    <section id="certifications" class="py-24 md:py-32 bg-white">
+    <section id="certifications" class="py-24 md:py-32 bg-white overflow-hidden w-full">
         <div class="max-w-[1280px] mx-auto w-full px-8">
             <div class="text-center max-w-[700px] mx-auto mb-16" data-aos="fade-up">
                 <div class="inline-flex justify-center items-center gap-3 mb-6">
@@ -1059,7 +1091,8 @@
                     class="font-display font-extrabold text-[2.5rem] lg:text-[3.2rem] text-navy leading-[1.1] tracking-[-0.02em]">
                     Standar operasional yang diakui internasional.</h2>
                 <p class="mt-4 text-[0.95rem] text-muted leading-[1.8]">Setiap operasi kami tunduk pada kerangka
-                    kepatuhan ketat yang diaudit secara berkala oleh lembaga independen.</p>
+                    kepatuhan ketat
+                    yang diaudit secara berkala oleh lembaga independen.</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div class="bg-white border border-slate2 p-10 text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-lg hover:border-amber group"
@@ -1076,7 +1109,8 @@
                     <div class="text-[0.65rem] tracking-[0.2em] font-bold text-muted uppercase mb-4">Quality Management
                     </div>
                     <p class="text-[0.8rem] text-text leading-[1.7]">Sistem manajemen mutu untuk konsistensi proses dan
-                        layanan logistik.</p>
+                        layanan
+                        logistik.</p>
                 </div>
                 <div class="bg-white border border-slate2 p-10 text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-lg hover:border-amber group"
                     data-aos="fade-up" data-aos-delay="100">
@@ -1090,7 +1124,8 @@
                     <div class="font-display text-[1.15rem] font-bold text-navy mb-1 tracking-[-0.02em]">ISO 14001</div>
                     <div class="text-[0.65rem] tracking-[0.2em] font-bold text-muted uppercase mb-4">Environmental</div>
                     <p class="text-[0.8rem] text-text leading-[1.7]">Komitmen terhadap operasi yang berkelanjutan dan
-                        rendah emisi karbon.</p>
+                        rendah emisi
+                        karbon.</p>
                 </div>
                 <div class="bg-white border border-slate2 p-10 text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-lg hover:border-amber group"
                     data-aos="fade-up" data-aos-delay="200">
@@ -1104,7 +1139,8 @@
                     </div>
                     <div class="text-[0.65rem] tracking-[0.2em] font-bold text-muted uppercase mb-4">MUI Certified</div>
                     <p class="text-[0.8rem] text-text leading-[1.7]">Rantai pasok halal untuk produk makanan, minuman,
-                        dan farmasi.</p>
+                        dan
+                        farmasi.</p>
                 </div>
                 <div class="bg-white border border-slate2 p-10 text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-lg hover:border-amber group"
                     data-aos="fade-up" data-aos-delay="300">
@@ -1127,8 +1163,7 @@
         </div>
     </section>
 
-    <!-- WHY CHOOSE -->
-    <section id="why" class="py-24 md:py-32 relative bg-slate overflow-hidden">
+    <section id="why" class="py-24 md:py-32 relative bg-slate overflow-hidden w-full">
         <div class="max-w-[1280px] mx-auto w-full px-8">
             <div class="grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-16 mb-16 items-end">
                 <div data-aos="fade-right">
@@ -1144,7 +1179,8 @@
                 <div data-aos="fade-left">
                     <p class="text-[1rem] text-muted leading-[1.9]">Kami tidak hanya memindahkan barang. Kami merancang,
                         mengoperasikan, dan mengoptimalkan rantai pasokan Anda — dengan standar yang setara dengan
-                        operator logistik global.</p>
+                        operator logistik
+                        global.</p>
                 </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-[1.5px] bg-navy/10">
@@ -1275,9 +1311,10 @@
         </div>
     </section>
 
-    <!-- TESTIMONIALS -->
-    <section id="testimonials" class="py-24 md:py-32 relative bg-navy text-white overflow-hidden">
-        <div class="coverage-bg absolute inset-0"></div>
+    <section id="testimonials" class="py-24 md:py-32 relative bg-navy text-white overflow-hidden w-full">
+        <div
+            class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.04)_1px,transparent_1px)] bg-[size:48px_48px]">
+        </div>
         <div class="relative z-10 max-w-[1280px] mx-auto w-full px-8">
             <div class="max-w-[700px] mb-16" data-aos="fade-up">
                 <div class="inline-flex items-center gap-3 mb-6">
@@ -1295,8 +1332,10 @@
                             <path d="M10 7L8 11h3v6H5v-6l2-4h3zm8 0l-2 4h3v6h-6v-6l2-4h3z" />
                         </svg></div>
                     <p class="text-[0.95rem] text-white/85 leading-[1.9] mb-8 italic">"LogiChain mengubah cara kami
-                        mengelola distribusi ritel. Lead time turun signifikan, dan visibilitas data membuat tim
-                        procurement kami bisa mengambil keputusan yang jauh lebih akurat."</p>
+                        mengelola
+                        distribusi ritel. Lead time turun signifikan, dan visibilitas data membuat tim procurement kami
+                        bisa
+                        mengambil keputusan yang jauh lebih akurat."</p>
                     <div class="flex items-center gap-4 pt-6 border-t border-white/10">
                         <div
                             class="w-12 h-12 bg-amber shrink-0 flex items-center justify-center font-display font-extrabold text-navy text-[0.85rem]">
@@ -1313,8 +1352,10 @@
                             <path d="M10 7L8 11h3v6H5v-6l2-4h3zm8 0l-2 4h3v6h-6v-6l2-4h3z" />
                         </svg></div>
                     <p class="text-[0.95rem] text-white/85 leading-[1.9] mb-8 italic">"Untuk pabrik dengan toleransi
-                        downtime nol, konsistensi LogiChain luar biasa. Tim operasional mereka memahami kebutuhan
-                        just-in-time kami dan selalu deliver sesuai jadwal produksi."</p>
+                        downtime nol,
+                        konsistensi LogiChain luar biasa. Tim operasional mereka memahami kebutuhan just-in-time kami
+                        dan selalu
+                        deliver sesuai jadwal produksi."</p>
                     <div class="flex items-center gap-4 pt-6 border-t border-white/10">
                         <div
                             class="w-12 h-12 bg-blue shrink-0 flex items-center justify-center font-display font-extrabold text-white text-[0.85rem]">
@@ -1331,8 +1372,10 @@
                             <path d="M10 7L8 11h3v6H5v-6l2-4h3zm8 0l-2 4h3v6h-6v-6l2-4h3z" />
                         </svg></div>
                     <p class="text-[0.95rem] text-white/85 leading-[1.9] mb-8 italic">"Kami scale 4x dalam dua tahun dan
-                        LogiChain selalu bisa mengimbangi. Platform dashboard mereka adalah game-changer bagi tim
-                        operasional e-commerce kami dalam mengelola peak season."</p>
+                        LogiChain
+                        selalu bisa mengimbangi. Platform dashboard mereka adalah game-changer bagi tim operasional
+                        e-commerce kami
+                        dalam mengelola peak season."</p>
                     <div class="flex items-center gap-4 pt-6 border-t border-white/10">
                         <div
                             class="w-12 h-12 bg-amber shrink-0 flex items-center justify-center font-display font-extrabold text-navy text-[0.85rem]">
@@ -1347,32 +1390,27 @@
         </div>
     </section>
 
-
-    <!-- CONTACT -->
-    <!-- Tambahkan overflow-hidden pada section untuk mencegah horizontal scroll karena AOS -->
     <section id="contact" class="py-16 md:py-24 lg:py-32 bg-white overflow-hidden w-full">
         <div class="max-w-[1280px] mx-auto w-full px-5 md:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-20">
 
-                <!-- Kolom Kiri -->
                 <div data-aos="fade-right">
                     <div class="inline-flex items-center gap-3 mb-6">
                         <span class="w-[10px] h-[10px] bg-amber"></span>
                         <span class="text-[0.65rem] tracking-[0.25em] font-bold text-muted uppercase">Hubungi
                             Kami</span>
                     </div>
-                    <!-- Penyesuaian ukuran font di layar kecil (text-3xl -> text-[2.5rem]) -->
                     <h2
                         class="font-display font-extrabold text-3xl sm:text-4xl md:text-[2.5rem] lg:text-[3.2rem] text-navy leading-[1.1] tracking-[-0.02em]">
                         Mari diskusikan kebutuhan logistik Anda.
                     </h2>
                     <p class="mt-5 text-[0.95rem] md:text-[1rem] text-muted leading-[1.9]">
                         Tim konsultan kami siap merancang solusi logistik yang tepat untuk skala, industri, dan tujuan
-                        operasional Anda. Konsultasi awal gratis dan tanpa komitmen.
+                        operasional
+                        Anda. Konsultasi awal gratis dan tanpa komitmen.
                     </p>
 
                     <div class="mt-10 md:mt-12 flex flex-col gap-6 md:gap-8">
-                        <!-- Item 1 -->
                         <div class="flex items-start gap-4 md:gap-5">
                             <div
                                 class="w-10 h-10 md:w-12 md:h-12 bg-slate2 shrink-0 flex items-center justify-center rounded-md">
@@ -1382,7 +1420,6 @@
                                         d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
                                 </svg>
                             </div>
-                            <!-- Tambahkan flex-1 dan min-w-0 agar teks tidak mendorong container ke luar layar -->
                             <div class="flex-1 min-w-0">
                                 <div class="text-[0.65rem] tracking-[0.2em] font-bold text-muted uppercase mb-[0.4rem]">
                                     Telepon</div>
@@ -1393,7 +1430,6 @@
                             </div>
                         </div>
 
-                        <!-- Item 2 -->
                         <div class="flex items-start gap-4 md:gap-5">
                             <div
                                 class="w-10 h-10 md:w-12 md:h-12 bg-slate2 shrink-0 flex items-center justify-center rounded-md">
@@ -1413,7 +1449,6 @@
                             </div>
                         </div>
 
-                        <!-- Item 3 -->
                         <div class="flex items-start gap-4 md:gap-5">
                             <div
                                 class="w-10 h-10 md:w-12 md:h-12 bg-slate2 shrink-0 flex items-center justify-center rounded-md">
@@ -1425,7 +1460,8 @@
                             </div>
                             <div class="flex-1 min-w-0">
                                 <div class="text-[0.65rem] tracking-[0.2em] font-bold text-muted uppercase mb-[0.4rem]">
-                                    Headquarters</div>
+                                    Headquarters
+                                </div>
                                 <div class="font-display text-[1rem] md:text-[1.1rem] font-bold text-navy">Menara
                                     LogiChain Lt. 28</div>
                                 <div class="text-[0.8rem] md:text-[0.85rem] text-text mt-[0.15rem] leading-relaxed">
@@ -1434,7 +1470,6 @@
                             </div>
                         </div>
 
-                        <!-- Item 4 -->
                         <div class="flex items-start gap-4 md:gap-5">
                             <div
                                 class="w-10 h-10 md:w-12 md:h-12 bg-slate2 shrink-0 flex items-center justify-center rounded-md">
@@ -1446,9 +1481,11 @@
                             </div>
                             <div class="flex-1 min-w-0">
                                 <div class="text-[0.65rem] tracking-[0.2em] font-bold text-muted uppercase mb-[0.4rem]">
-                                    Jam Operasional</div>
+                                    Jam Operasional
+                                </div>
                                 <div class="font-display text-[1rem] md:text-[1.1rem] font-bold text-navy">Senin – Jumat
-                                    · 08:00 – 18:00 WIB</div>
+                                    · 08:00 – 18:00
+                                    WIB</div>
                                 <div class="text-[0.8rem] md:text-[0.85rem] text-text mt-[0.15rem]">Command Center ·
                                     24/7</div>
                             </div>
@@ -1456,12 +1493,11 @@
                     </div>
                 </div>
 
-                <!-- Kolom Kanan (Formulir) -->
                 <div data-aos="fade-left">
-                    <!-- Penyesuaian padding form untuk layar HP (p-5 -> sm:p-8 -> md:p-12) -->
                     <div class="bg-slate border border-slate2 p-5 sm:p-8 md:p-12 rounded-lg">
                         <div class="font-display text-[1.3rem] md:text-[1.5rem] font-bold text-navy mb-[0.35rem]">
-                            Formulir Konsultasi</div>
+                            Formulir
+                            Konsultasi</div>
                         <p class="text-[0.875rem] text-muted mb-6 md:mb-8">Tim kami akan menghubungi Anda dalam 1×24 jam
                             kerja.</p>
 
@@ -1501,7 +1537,8 @@
                                 <div class="col-span-1 sm:col-span-2">
                                     <label
                                         class="block text-[0.65rem] tracking-[0.2em] font-bold text-muted uppercase mb-2">Layanan
-                                        yang Diminati</label>
+                                        yang
+                                        Diminati</label>
                                     <select
                                         class="w-full bg-white border-[1.5px] border-slate2 p-[0.8rem] md:p-[0.9rem] px-4 text-[0.9rem] font-sans text-navy transition-colors duration-300 outline-none focus:border-blue rounded-md appearance-none">
                                         <option>Freight Transportation</option>
@@ -1543,7 +1580,6 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
     <footer class="bg-navy text-white pt-20 pb-8">
         <div class="max-w-[1280px] mx-auto w-full px-8">
             <div
@@ -1563,7 +1599,8 @@
                         </div>
                     </div>
                     <p class="text-[0.85rem] text-white/50 leading-[1.8] max-w-[280px] mb-8">Perusahaan logistik dan
-                        rantai pasokan modern yang melayani perusahaan nasional dengan standar operasional global.</p>
+                        rantai
+                        pasokan modern yang melayani perusahaan nasional dengan standar operasional global.</p>
                     <div class="flex gap-3">
                         <a href="#"
                             class="w-[38px] h-[38px] bg-white/5 border border-white/10 flex items-center justify-center transition-all duration-300 hover:bg-amber hover:border-amber hover:text-navy hover:-translate-y-[2px]"
@@ -1662,7 +1699,8 @@
                 <div>
                     <div class="text-[0.65rem] tracking-[0.25em] font-bold text-amber uppercase mb-6">Kontak</div>
                     <div class="text-[0.85rem] text-white/55 mb-[0.85rem] leading-[1.6]">Menara LogiChain Lt. 28<br>Jl.
-                        Jend. Sudirman Kav. 52-53<br>Jakarta Selatan 12190</div>
+                        Jend.
+                        Sudirman Kav. 52-53<br>Jakarta Selatan 12190</div>
                     <div
                         class="text-[0.85rem] text-white/55 mb-[0.85rem] leading-[1.6] hover:text-amber transition-colors duration-300">
                         <a href="tel:+62215000000">+62 21 5000 0000</a>
@@ -1678,7 +1716,8 @@
             <div
                 class="flex flex-col md:flex-row justify-between items-center flex-wrap gap-4 pt-8 text-center md:text-left">
                 <div class="text-[0.8rem] text-white/35">© 2026 LogiChain Indonesia. All rights reserved. · PT.
-                    LogiChain Supply Nusantara</div>
+                    LogiChain Supply
+                    Nusantara</div>
                 <div class="flex gap-6 justify-center md:justify-end">
                     <a href="#"
                         class="text-[0.8rem] text-white/35 transition-colors duration-300 hover:text-white/70">Privacy
@@ -1698,14 +1737,12 @@
     <script>
         AOS.init({ duration: 700, once: true, easing: 'ease-out-cubic', offset: 80 });
 
-        // Navbar scroll effect
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 40) navbar.classList.add('scrolled');
             else navbar.classList.remove('scrolled');
         }, { passive: true });
 
-        // Hamburger / Mobile nav
         const hamburger = document.getElementById('hamburger');
         const mobileNav = document.getElementById('mobileNav');
         hamburger.addEventListener('click', () => {
@@ -1729,7 +1766,6 @@
             });
         });
 
-        // Active nav link on scroll
         const sections = document.querySelectorAll('section[id], div[id]');
         const navLinksAll = document.querySelectorAll('.nav-link');
         window.addEventListener('scroll', () => {
@@ -1741,7 +1777,6 @@
             });
         }, { passive: true });
 
-        // Particles
         function createParticles() {
             const container = document.getElementById('particles');
             if (!container) return;
@@ -1757,7 +1792,6 @@
         }
         createParticles();
 
-        // Count-up animation for hero stats
         function animateCount(el, target, suffix) {
             const duration = 2000;
             const start = performance.now();
@@ -1785,7 +1819,6 @@
         }, { threshold: 0.5 });
         document.querySelectorAll('[data-count]').forEach(el => observer.observe(el));
 
-        // Form submit
         function handleFormSubmit(e) {
             e.preventDefault();
             const success = document.getElementById('formSuccess');
