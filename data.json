@@ -1,30 +1,6 @@
 {
-    "title": "LogiChain Indonesia",
-    "description": "LogiChain Indonesia adalah perusahaan logistik dan manajemen rantai pasokan modern yang melayani bisnis nasional — mulai dari freight transportation, warehouse management, supply chain solutions, last mile delivery, cold storage logistics, hingga distribution network di lebih dari 50 kota di seluruh Indonesia.",
-    "category": "logistics",
-    "image": "assets/hero.png",
-    "logo": "assets/logo.png",
-    "founded": "2009",
-    "headquarters": "Jakarta Selatan, Indonesia",
-    "employees": "2400+",
-    "fleet": "120+ unit armada",
-    "cities": "50+ kota",
-    "partners": "500+ mitra bisnis",
-    "deliveries": "1.000.000+ pengiriman",
-    "ontime_rate": "99%",
-    "certifications": ["ISO 9001", "ISO 14001", "Halal Logistics MUI", "Supply Chain Compliance"],
-    "contact": {
-        "phone": "+62 21 5000 0000",
-        "email": "enterprise@logichain.co.id",
-        "address": "Menara LogiChain Lt. 28, Jl. Jend. Sudirman Kav. 52-53, Jakarta Selatan 12190"
-    },
-    "services": [
-        "Freight Transportation",
-        "Warehouse Management",
-        "Supply Chain Solutions",
-        "Last Mile Delivery",
-        "Cold Storage Logistics",
-        "Distribution Network"
-    ],
-    "coverage": ["Jawa", "Sumatera", "Kalimantan", "Sulawesi", "Bali", "Indonesia Timur"]
+    "title": "Rasa Nusantara",
+    "description": "Luxury Indonesian fine dining restaurant elevating traditional archipelago heritage through modern culinary artistry.",
+    "category": "umkm",
+    "image": "preview.webp"
 }
